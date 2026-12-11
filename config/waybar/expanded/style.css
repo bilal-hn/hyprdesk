@@ -24,15 +24,23 @@ window#waybar {
     margin: 0 4px;
 }
 
-/* Left: Distro & Window Title */
-.modules-left {
-    min-width: 140px;
+/* Left & Right: Balanced symmetrical widths */
+.modules-left,
+.modules-right {
+    min-width: 275px;
+    padding: 3px 16px;
 }
 
-#custom-distro {
+/* Left: Home & Window Title */
+#custom-home {
     color: @accent;
-    font-size: 15px;
+    font-size: 14px;
     padding-right: 8px;
+    transition: all 0.2s ease;
+}
+
+#custom-home:hover {
+    color: #ffffff;
 }
 
 #window {
@@ -40,51 +48,77 @@ window#waybar {
     font-weight: 600;
 }
 
-/* Center: App Launcher Dock */
-#custom-term,
-#custom-nightlight,
-#custom-files,
-#custom-browser,
-#custom-media {
-    color: @subtle;
-    font-size: 14px;
-    padding: 0 10px;
-    transition: all 0.2s ease;
+/* Center: Dynamic Island (Workspaces) */
+.modules-center {
+    border-radius: 9999px;
+    padding: 3px 12px;
 }
 
-#custom-term:hover,
-#custom-nightlight:hover,
-#custom-files:hover,
-#custom-browser:hover,
-#custom-media:hover {
+#workspaces {
+    padding: 0 4px;
+    margin: 0 4px;
+}
+
+#workspaces button {
+    color: rgba(255, 255, 255, 0.28);
+    background: transparent;
+    padding: 0 3px;
+    margin: 0 2px;
+    border-radius: 9999px;
+    font-size: 8px;
+    transition: all 0.25s ease;
+}
+
+#workspaces button:hover {
+    color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+}
+
+#workspaces button.active {
     color: @accent;
-    background: rgba(132, 214, 194, 0.15);
-    border-radius: 8px;
+    font-size: 11px;
+    background: transparent;
 }
 
-/* Right: Telemetry & Controls */
-#custom-home,
-#tray,
+#workspaces button.urgent {
+    color: @accent;
+}
+
+/* Right: Telemetry & Controls (memory, network, battery, clock, power) */
 #memory,
+#network,
 #battery,
 #clock,
-#custom-collapse,
 #custom-power {
     color: @fg;
-    padding: 0 6px;
+    padding: 0 5px;
     transition: all 0.2s ease;
 }
 
-#custom-home:hover,
-#memory:hover,
-#battery:hover,
-#clock:hover {
+#custom-power {
     color: @accent;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    font-size: 13px;
+    padding: 2px 8px;
+    margin-left: 6px;
+    margin-right: 2px;
 }
 
-#memory {
+#custom-power:hover {
+    background: @accent;
+    color: #11111b;
+}
+
+#clock {
+    font-weight: 700;
+}
+
+#clock:hover,
+#battery:hover,
+#network:hover,
+#memory:hover {
     color: @accent;
-    font-weight: 600;
 }
 
 #battery.charging {
@@ -99,26 +133,15 @@ window#waybar {
     color: @accent;
 }
 
-#clock {
-    font-weight: 700;
-}
-
-#custom-collapse {
-    color: @accent;
+#network {
     font-size: 14px;
-    padding: 0 8px;
 }
 
-#custom-collapse:hover {
-    color: #ffffff;
+#network.disconnected {
+    color: @subtle;
 }
 
-#custom-power {
+#memory {
     color: @accent;
-    font-size: 14px;
-    padding-left: 8px;
-}
-
-#custom-power:hover {
-    color: #ffffff;
+    font-weight: 600;
 }

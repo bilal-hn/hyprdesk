@@ -31,6 +31,8 @@ get_visibility() {
 
 set_top_gap() {
     local gap="$1"
+    local active_sig="$(ls -td /run/user/1000/hypr/* 2>/dev/null | head -n 1 | xargs -r basename)"
+    [ -n "$active_sig" ] && export HYPRLAND_INSTANCE_SIGNATURE="$active_sig"
     hyprctl eval "hl.config({ general = { gaps_out = { top = $gap, right = 0, bottom = 0, left = 0 } } })" >/dev/null 2>&1
 }
 
@@ -56,7 +58,9 @@ start_waybar() {
 
     export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
-    nohup waybar -c "$cfg" -s "$css" >/dev/null 2>&1 &
+    local active_sig="$(ls -td /run/user/1000/hypr/* 2>/dev/null | head -n 1 | xargs -r basename)"
+    [ -n "$active_sig" ] && export HYPRLAND_INSTANCE_SIGNATURE="$active_sig"
+    setsid waybar -c "$cfg" -s "$css" >/dev/null 2>&1 &
 }
 
 toggle_mode() {

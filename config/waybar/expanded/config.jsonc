@@ -1,30 +1,24 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 20,
+    "height": 28,
     "exclusive": false,
     "margin-top": 6,
     "margin-left": 12,
     "margin-right": 12,
     "spacing": 8,
     "modules-left": [
-        "custom/distro",
+        "custom/home",
         "hyprland/window"
     ],
     "modules-center": [
-        "custom/term",
-        "custom/nightlight",
-        "custom/files",
-        "custom/browser",
-        "custom/media"
+        "hyprland/workspaces"
     ],
     "modules-right": [
-        "custom/home",
-        "tray",
         "memory",
+        "network",
         "battery",
         "clock",
-        "custom/collapse",
         "custom/power"
     ],
     "custom/distro": {
@@ -34,7 +28,7 @@
     },
     "hyprland/window": {
         "format": "{}",
-        "max-length": 14,
+        "max-length": 26,
         "rewrite": {
             "": "Desktop",
             "^$": "Desktop",
@@ -45,35 +39,48 @@
         },
         "separate-outputs": true
     },
-    "custom/term": {
-        "format": "",
-        "tooltip": "Launch Kitty Terminal",
-        "on-click": "kitty &"
+    "hyprland/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": [1, 2, 3, 4, 5]
+        }
     },
-    "custom/nightlight": {
-        "format": "",
-        "tooltip": "Toggle Night Light",
-        "on-click": "noctalia msg nightlight-force-toggle"
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "Volume: {volume}%\nLeft click: Mute | Right click: Mixer",
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "scroll-step": 5
     },
-    "custom/files": {
-        "format": "",
-        "tooltip": "Launch File Manager",
-        "on-click": "dolphin &"
-    },
-    "custom/browser": {
-        "format": "",
-        "tooltip": "Launch Web Browser",
-        "on-click": "firefox &"
-    },
-    "custom/media": {
-        "format": "",
-        "tooltip": "Media Play / Pause",
-        "on-click": "playerctl play-pause"
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format-wifi": "󰤨 {essid} ({signalStrength}%)\nIP: {ipaddr}\nClick for network settings",
+        "tooltip-format-ethernet": "󰈀 {ifname}: {ipaddr}/{cidr}\nClick for network settings",
+        "tooltip-format-disconnected": "󰤭 Disconnected\nClick to connect",
+        "on-click": "noctalia msg panel-toggle control-center network",
+        "on-click-right": "kitty --class=floating-term -e nmtui"
     },
     "custom/home": {
         "format": "",
-        "tooltip": "Control Center Dashboard",
-        "on-click": "/home/bihhlal/Projects/Personal/hyprdesk/scripts/toggle-dashboard.sh home"
+        "tooltip": "Control Center (Home, Display, WiFi, Sound, Battery)",
+        "on-click": "noctalia msg panel-toggle control-center"
     },
     "tray": {
         "icon-size": 15,
@@ -95,17 +102,11 @@
         "format-plugged": "󰚥 {capacity}%",
         "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
         "tooltip-format": "{capacity}% ({time})",
-        "on-click": "/home/bihhlal/Projects/Personal/hyprdesk/scripts/toggle-dashboard.sh power"
+        "on-click": "noctalia msg panel-toggle control-center power"
     },
     "clock": {
-        "format": "{:%I:%M %p}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "on-click": "/home/bihhlal/Projects/Personal/hyprdesk/scripts/waybar-controller.sh toggle-mode"
-    },
-    "custom/collapse": {
-        "format": "󰁓",
-        "tooltip": "Collapse to Dynamic Island",
-        "on-click": "/home/bihhlal/Projects/Personal/hyprdesk/scripts/waybar-controller.sh toggle-mode"
+        "format": "{:%I:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
     "custom/power": {
         "format": "",
